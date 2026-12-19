@@ -1,7 +1,6 @@
 # ReapeR LegioN Wrapped (viewer site)
 
 A static site: viewers pick their name and watch their own recap in the browser. No server, no accounts, nothing is sent anywhere.
-Works at `https://<user>.github.io/` and at `https://<user>.github.io/<repo>/` (all paths are relative; the routes use `#/`).
 
 - `index.json` the A-Z list, `v/<name>.json` one small file per viewer, `community.json` the community recap.
 - Only viewers shown in ReapeR Wrapped are included. Bots, the broadcaster and anyone hidden or anonymous in Privacy are left out.
