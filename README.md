@@ -2,11 +2,6 @@
 
 A static site: viewers pick their name and watch their own recap in the browser. No server, no accounts, nothing is sent anywhere.
 
-- `index.json` the A-Z list, `v/<name>.json` one small file per viewer, `community.json` the community recap.
-- Only viewers shown in ReapeR Wrapped are included. Bots, the broadcaster and anyone hidden or anonymous in Privacy are left out.
-- No Twitch user IDs, ledger rows or file paths are in the data. Each file holds only what the recap shows.
-- To remove someone: re-export from ReapeR Wrapped after setting them to Hidden, then publish the new commit.
-
 ## Third-party assets
 | Asset | Use | Licence |
 |---|---|---|
