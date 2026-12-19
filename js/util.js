@@ -108,6 +108,16 @@ export function confirmDialog({ title, body, ok = 'OK', cancel = 'Cancel', dange
     document.body.append(d); d.showModal(); d.querySelector('#dlg-ok').focus();
   });
 }
+export function choiceDialog({ title, body, choices }) {
+  return new Promise(res => {
+    const d = h('dialog', { class: 'dlg', 'aria-labelledby': 'cdlg-t' });
+    const done = (v) => { d.close(); d.remove(); res(v); };
+    d.append(h('h2', { id: 'cdlg-t' }, title), body ? h('p', { class: 'muted' }, body) : null,
+      h('div', { class: 'row end wrap' }, ...choices.map(c => h('button', { class: 'btn ' + (c.primary ? 'primary' : ''), type: 'button', 'data-v': c.value, onclick: () => done(c.value) }, c.label))));
+    d.addEventListener('cancel', (e) => { e.preventDefault(); done(null); });
+    document.body.append(d); d.showModal();
+  });
+}
 export const busy = async (btn, fn) => { btn.disabled = true; try { await fn(); } catch (e) { toast(e.message, true); } finally { btn.disabled = false; } };
 export function rangeQS() {
   const s = S.settings;

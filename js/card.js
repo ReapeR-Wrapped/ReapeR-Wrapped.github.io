@@ -16,7 +16,7 @@ export function cardModel(kind, rec) {
     if (rec.streak.current) tiles.push({ label: 'Streak', value: rec.streak.current, fmt: 'n' });
     if (a.count) tiles.push({ label: 'Medals', value: a.count, fmt: 'n' });
     if (rec.casino.games && tiles.length < 6) tiles.push({ label: 'Casino games', value: rec.casino.games, fmt: 'n' });
-    return { bg: 'finale', range: 'All-time totals · ' + lab, title: p.name, name: p.name, avatar: p.avatar, picture: p.picture, rank: p.rank.slug, rank_name: p.rank.name, sub: t.position === 1 ? 'Ahead of everyone in the LegioN by watch time' : (t.top_pct && t.top_pct <= 50) ? `Top ${t.top_pct}% of the LegioN by watch time` : p.first_seen ? (p.first_src === 'activity' ? 'First seen in the data ' : 'In the LegioN since ') + p.first_seen : null, tiles: tiles.slice(0, 6), medals: a.medals.slice(0, 4) };
+    return { bg: 'finale', range: rec.range.year ? lab : 'All-time totals · ' + lab, title: p.name, name: p.name, avatar: p.avatar, picture: p.picture, rank: p.rank.slug, rank_name: p.rank.name, sub: t.position === 1 ? 'Ahead of everyone in the LegioN by watch time' : (t.top_pct && t.top_pct <= 50) ? `Top ${t.top_pct}% of the LegioN by watch time` : p.first_seen ? 'First seen in the ReapeR LegioN ' + p.first_seen : null, tiles: tiles.slice(0, 6), medals: a.medals.slice(0, 4) };
   }
   const st = rec.stats;
   const tiles = [{ label: 'Viewers', value: st.viewers, fmt: 'n' }, { label: 'Hours watched', value: st.hours, fmt: 'n' }, { label: 'Souls minted', value: st.minted, fmt: 'n' },

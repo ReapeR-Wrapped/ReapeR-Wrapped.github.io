@@ -10,7 +10,7 @@ export function canRecord() {
   return ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].some(m => MediaRecorder.isTypeSupported(m));
 }
 
-export async function play(rec, kind, { onClose, startAt = 0 } = {}) {
+export async function play(rec, kind, { onClose, startAt = 0, tabs = [] } = {}) {
   await loadListing();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const slides = rec.slides;
@@ -90,7 +90,8 @@ export async function play(rec, kind, { onClose, startAt = 0 } = {}) {
     else if (e.key === 'ArrowLeft') jump(idx - 1);
     else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); playBtn.click(); }
   };
-  root.append(cv, bars, note, finalBar, ctl, live);
+  const ytabs = tabs.length > 1 ? h('nav', { class: 'ytabs', 'aria-label': 'Year' }, ...tabs.map(t => h('a', { class: 'ytab' + (t.current ? ' on' : ''), href: t.href, 'aria-current': t.current ? 'page' : null }, t.label))) : null;
+  root.append(cv, bars, ytabs, note, finalBar, ctl, live);
   document.body.append(root); document.body.style.overflow = 'hidden';
   document.addEventListener('keydown', onKey); addEventListener('resize', resize);
   resize();
