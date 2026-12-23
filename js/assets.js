@@ -4,7 +4,7 @@ export const NARROW = Math.min(innerWidth, innerHeight) <= 820 || matchMedia('(m
 
 export const bgFile = (key, vert) => `bg_${key}_${vert ? 't' : 'w'}.jpg`;
 export const rankFile = (slug) => `rank_${slug}.png`;
-export const medalFile = (key) => `medal_${key}.png`;
+export const medalFile = (key) => key.startsWith('rank_') ? `${key}.png` : `medal_${key}.png`;
 export const avatarFile = (n) => `avatar_${String(n).padStart(2, '0')}.jpg`;
 export const LOGO = 'brand/logo-512.png';
 export const artUrl = (file) => (NARROW && file.startsWith('bg_') ? 'art/m/' : 'art/') + file;
